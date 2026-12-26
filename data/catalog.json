@@ -1,0 +1,81 @@
+{
+  "repo": "awesome-llm-reasoning",
+  "title": "Awesome LLM Reasoning",
+  "tagline_en": "Open reasoning models, RL post-training recipes, inference-time compute and the benchmarks that keep them honest.",
+  "tagline_zh": "开源推理模型、强化学习后训练配方、推理时计算，以及让结论可检验的基准。",
+  "updated": "2026-12-26",
+  "intro_en": [
+    "Reasoning capability is not one trick. It emerges from pretraining data, long chain-of-thought supervision, reinforcement learning with verifiable rewards, and deliberate test-time search. This list maps the open code and papers behind each ingredient.",
+    "It is for engineers reproducing reasoning models and researchers choosing baselines. Star counts are a 2026-12-26 snapshot. Leaderboard claims are deliberately omitted; run benchmarks under your own decoding budget."
+  ],
+  "intro_zh": [
+    "推理能力不是单一技巧，而是预训练数据、长思维链监督、可验证奖励强化学习和推理时搜索共同作用的结果。本清单梳理每个环节背后的开源代码与论文。",
+    "面向复现推理模型的工程师和挑选基线研究者。Star 数是 2026-12-26 快照，不收录未经验证的榜单口号；请在统一解码预算下自行跑基准。"
+  ],
+  "principles_en": [
+    "Report accuracy together with token budget, sampling temperature and pass@1 vs majority voting.",
+    "Separate training-time compute from inference-time compute; more thinking tokens can rescue a weak model or hide its inefficiency.",
+    "Verify reward quality before scaling RL: flawed verifiers teach reward hacking.",
+    "Test contamination: train/test overlap inflates math and code scores. Keep held-out sets private and versioned.",
+    "For long chains, measure answer accuracy and reasoning faithfulness separately; a correct answer can come from a broken trace."
+  ],
+  "principles_zh": [
+    "汇报准确率时同时给出 token 预算、采样温度以及 pass@1 或多数投票口径。",
+    "区分训练时计算与推理时计算；更多思考 token 既能救弱模型，也会掩盖低效。",
+    "扩大 RL 前先验证奖励质量：有缺陷的验证器会教出 reward hacking。",
+    "检查数据污染：训练/测试重叠会虚高数学与代码成绩，保留私有且版本化的留出集。",
+    "长思维链要分别看答案准确率与推理忠实度；正确答案也可能来自有缺陷的推理。"
+  ],
+  "contributing_en": "One repository, benchmark or paper per PR. State whether it is a model, training framework, inference technique or evaluation, and note the compute scale or dataset requirement.",
+  "contributing_zh": "每个 PR 只加一个仓库、基准或论文。注明它属于模型、训练框架、推理技术还是评测，并写清算力规模或数据要求。",
+  "picks": [
+    {"need_en": "Read the recipe behind an open reasoning model", "need_zh": "读懂开源推理模型的技术路线", "pick": "DeepSeek-R1"},
+    {"need_en": "Reproduce R1-style training end to end", "need_zh": "端到端复现 R1 风格训练", "pick": "Open R1"},
+    {"need_en": "Scale RL post-training with a mature trainer", "need_zh": "用成熟训练器扩展 RL 后训练", "pick": "verl"},
+    {"need_en": "Explore test-time compute scaling recipes", "need_zh": "试验推理时计算扩展配方", "pick": "Search and Learn"},
+    {"need_en": "Benchmark competition-level math", "need_zh": "评测竞赛级数学", "pick": "MATH"},
+    {"need_en": "Read the chain-of-thought prompting paper", "need_zh": "读思维链提示的原始论文", "pick": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"},
+    {"need_en": "Train models to reason in latent space", "need_zh": "训练连续隐空间推理", "pick": "Coconut"}
+  ],
+  "sections": [
+    {"id":"models","title_en":"Open reasoning models and technical reports","title_zh":"开源推理模型与技术报告","intro_en":"Released weights or official codebases that popularized long chain-of-thought and verifiable-reward RL.","intro_zh":"发布权重或官方代码、推动长思维链与可验证奖励强化学习普及的模型。","items":[
+      {"name":"DeepSeek-R1","type":"repository","url":"https://github.com/deepseek-ai/DeepSeek-R1","stars":92116,"desc_en":"Open reasoning models, distilled variants and technical report describing RL for reasoning with rule-based rewards.","desc_zh":"开放推理模型、蒸馏版本与技术报告，讲解基于规则奖励的推理强化学习。"},
+      {"name":"Qwen3","type":"repository","url":"https://github.com/QwenLM/Qwen3","stars":27838,"desc_en":"Qwen3 model family with hybrid thinking/non-thinking modes and dense plus MoE variants.","desc_zh":"Qwen3 系列，提供思考/非思考混合模式以及稠密与 MoE 变体。"},
+      {"name":"Kimi k1.5","type":"repository","url":"https://github.com/MoonshotAI/Kimi-k1.5","stars":3463,"desc_en":"Kimi k1.5 technical report and resources for long-context RL with multimodal reasoning.","desc_zh":"Kimi k1.5 技术报告与资料，覆盖长上下文 RL 和多模态推理。"},
+      {"name":"MiniMax-M1","type":"repository","url":"https://github.com/MiniMax-AI/MiniMax-M1","stars":3184,"desc_en":"Open-weight hybrid-attention reasoning model designed for long-context reasoning and RL training.","desc_zh":"开放权重混合注意力推理模型，面向长上下文推理与 RL 训练。"},
+      {"name":"DeepSeek-Prover-V2","type":"repository","url":"https://github.com/deepseek-ai/DeepSeek-Prover-V2","stars":1344,"desc_en":"Formal theorem-proving models and data for Lean 4, showing RL for verifiable mathematical reasoning.","desc_zh":"面向 Lean 4 的形式化定理证明模型与数据，展示可验证数学推理的 RL 训练。"}
+    ]},
+    {"id":"rlvr","title_en":"RLVR and post-training frameworks","title_zh":"可验证奖励强化学习与后训练框架","intro_en":"Trainers for SFT, preference optimization, verifiable-reward RL and agentic rollout.","intro_zh":"用于 SFT、偏好优化、可验证奖励 RL 和 Agent 轨迹采样的训练框架。","items":[
+      {"name":"Open R1","type":"repository","url":"https://github.com/huggingface/open-r1","stars":26498,"desc_en":"Fully open reproduction of DeepSeek-R1 with data generation, SFT, GRPO scripts and released artifacts.","desc_zh":"DeepSeek-R1 的完全开放复现，包含数据生成、SFT、GRPO 脚本与已发布产物。"},
+      {"name":"TRL","type":"repository","url":"https://github.com/huggingface/trl","stars":20096,"desc_en":"Hugging Face library for SFT, DPO, GRPO, reward modeling and other post-training methods.","desc_zh":"Hugging Face 的后训练库，支持 SFT、DPO、GRPO、奖励模型等方法。"},
+      {"name":"verl","type":"repository","url":"https://github.com/verl-project/verl","stars":24668,"desc_en":"Flexible RL post-training framework with PPO/DAPO/GRPO recipes and integrations for large model training.","desc_zh":"灵活的 RL 后训练框架，提供 PPO/DAPO/GRPO 配方与大规模训练集成。"},
+      {"name":"OpenRLHF","type":"repository","url":"https://github.com/OpenRLHF/OpenRLHF","stars":10243,"desc_en":"Ray-based agentic RL framework supporting PPO, DAPO, REINFORCE++, vLLM rollouts and multimodal training.","desc_zh":"基于 Ray 的 Agentic RL 框架，支持 PPO、DAPO、REINFORCE++、vLLM 采样与多模态训练。"},
+      {"name":"NeMo RL","type":"repository","url":"https://github.com/NVIDIA-NeMo/RL","stars":2217,"desc_en":"NVIDIA toolkit for scalable reinforcement-learning post-training and reasoning recipes.","desc_zh":"NVIDIA 的可扩展强化学习后训练与推理配方工具包。"},
+      {"name":"LlamaFactory","type":"repository","url":"https://github.com/hiyouga/LlamaFactory","stars":76712,"desc_en":"Unified fine-tuning toolkit for 100+ LLMs and VLMs, including SFT, RLHF and DPO workflows.","desc_zh":"覆盖 100+ LLM 与 VLM 的统一微调工具，含 SFT、RLHF 与 DPO 工作流。"},
+      {"name":"prime-rl","type":"repository","url":"https://github.com/PrimeIntellect-ai/prime-rl","stars":2382,"desc_en":"Agentic RL training stack for large-scale, decentralized-friendly reinforcement learning experiments.","desc_zh":"面向大规模、去中心化友好实验的 Agentic RL 训练栈。"},
+      {"name":"OAT","type":"repository","url":"https://github.com/sail-sg/oat","stars":682,"desc_en":"Research-friendly online alignment framework for RL, preference learning and LLM post-training experiments.","desc_zh":"研究友好的在线对齐框架，用于 RL、偏好学习与 LLM 后训练实验。"}
+    ]},
+    {"id":"test-time","title_en":"Inference-time compute and reasoning methods","title_zh":"推理时计算与推理方法","intro_en":"Search, sampling and latent-reasoning techniques that spend more compute at inference time.","intro_zh":"在推理阶段投入更多计算的搜索、采样和隐空间推理方法。","items":[
+      {"name":"Search and Learn","type":"repository","url":"https://github.com/huggingface/search-and-learn","stars":1134,"desc_en":"Open recipes for scaling inference-time compute of LLMs with search, best-of-n and related strategies.","desc_zh":"用搜索、best-of-n 等策略扩展 LLM 推理时计算的开源配方。"},
+      {"name":"Coconut","type":"repository","url":"https://github.com/facebookresearch/coconut","stars":1770,"desc_en":"Research code for training LLMs to reason in a continuous latent space instead of decoding every step as text.","desc_zh":"训练 LLM 在连续隐空间推理的研究代码，不必把每一步都解码为文本。"},
+      {"name":"Tree of Thoughts (official)","type":"repository","url":"https://github.com/princeton-nlp/tree-of-thought-llm","stars":6104,"desc_en":"Official implementation of Tree of Thoughts, framing reasoning as deliberate search over intermediate thoughts.","desc_zh":"Tree of Thoughts 官方实现，把推理视为对中间思考的显式搜索。"},
+      {"name":"Tree of Thoughts (community)","type":"repository","url":"https://github.com/kyegomez/tree-of-thoughts","stars":4595,"desc_en":"Community plug-and-play implementation of tree search prompting for easier integration into applications.","desc_zh":"Tree of Thoughts 的社区即插即用实现，便于接入应用。"}
+    ]},
+    {"id":"benchmarks","title_en":"Benchmarks and evaluation resources","title_zh":"基准与评测资源","intro_en":"Math, code and general reasoning evaluations. Always record the exact split, prompt format and answer-extraction rules.","intro_zh":"数学、代码与通用推理评测。务必记录具体划分、提示格式和答案抽取规则。","items":[
+      {"name":"MATH","type":"benchmark","url":"https://github.com/hendrycks/math","stars":1399,"desc_en":"Competition mathematics dataset with step-by-step solutions, widely used for reasoning fine-tuning and evaluation.","desc_zh":"带分步解答的竞赛数学数据集，常用于推理微调与评估。"},
+      {"name":"GSM8K","type":"benchmark","url":"https://github.com/openai/grade-school-math","stars":1463,"desc_en":"Grade-school math word problems with chain-of-thought solutions; archived reference implementation.","desc_zh":"带思维链解法的中小学数学应用题；仓库已归档，作为参考实现。"},
+      {"name":"LiveCodeBench","type":"benchmark","url":"https://github.com/LiveCodeBench/LiveCodeBench","stars":985,"desc_en":"Contamination-resistant code evaluation that collects fresh competitive-programming problems over time.","desc_zh":"抗污染的代码评测：随时间为竞赛编程采集新题。"},
+      {"name":"Qwen2.5-Math","type":"benchmark","url":"https://github.com/QwenLM/Qwen2.5-Math","stars":1094,"desc_en":"Math-specialized model family with evaluation toolkit covering multiple reasoning benchmarks.","desc_zh":"数学专用模型系列及评测工具包，覆盖多个推理基准。"},
+      {"name":"Simple Evals","type":"framework","url":"https://github.com/openai/simple-evals","stars":4735,"desc_en":"Lightweight reference implementations for evaluating reasoning and question-answering benchmarks.","desc_zh":"轻量的推理与问答基准评测参考实现。"},
+      {"name":"GPQA","type":"dataset","url":"https://huggingface.co/datasets/Idavidrein/gpqa","desc_en":"Graduate-level Google-proof question answering dataset distributed on Hugging Face; verify access terms.","desc_zh":"研究生水平、抗搜索问答数据集，发布于 Hugging Face；使用前核对访问条款。"}
+    ]},
+    {"id":"papers","title_en":"Papers worth reading first","title_zh":"优先阅读的论文","intro_en":"A minimal reading path from chain-of-thought prompting to verifiable-reward RL and latent reasoning.","intro_zh":"从思维链提示到可验证奖励 RL、再到隐空间推理的最小阅读路径。","items":[
+      {"name":"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models","type":"paper","url":"https://arxiv.org/abs/2201.11903","desc_en":"Shows that intermediate reasoning steps in prompts unlock multi-step reasoning at scale.","desc_zh":"表明在提示中给出中间推理步骤，可在规模上解锁多步推理。"},
+      {"name":"Self-Consistency Improves Chain of Thought Reasoning in Language Models","type":"paper","url":"https://arxiv.org/abs/2203.11171","desc_en":"Samples multiple reasoning paths and marginalizes answers by majority vote.","desc_zh":"采样多条推理路径，以多数投票对答案做边缘化。"},
+      {"name":"Let's Verify Step by Step","type":"paper","url":"https://arxiv.org/abs/2305.20050","desc_en":"Process supervision: rewarding each reasoning step improves reliability on math reasoning.","desc_zh":"过程监督：对每个推理步骤给奖励，提高数学推理可靠性。"},
+      {"name":"Tree of Thoughts: Deliberate Problem Solving with Large Language Models","type":"paper","url":"https://arxiv.org/abs/2305.10601","desc_en":"Generalizes chain-of-thought to search over multiple candidate thoughts with evaluation and backtracking.","desc_zh":"把思维链推广为多候选思考的搜索，带评估与回溯。"},
+      {"name":"Training Large Language Models to Reason in a Continuous Latent Space","type":"paper","url":"https://arxiv.org/abs/2412.06769","desc_en":"Coconut: lets models feed continuous hidden states back as the next reasoning step.","desc_zh":"Coconut：把连续隐藏状态回灌为下一步推理输入。"},
+      {"name":"DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning","type":"paper","url":"https://arxiv.org/abs/2501.12948","desc_en":"Describes large-scale RL with rule-based verifiable rewards and distillation into smaller dense models.","desc_zh":"介绍基于规则可验证奖励的大规模 RL，以及向小型稠密模型的蒸馏。"}
+    ]}
+  ]
+}
