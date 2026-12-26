@@ -10,7 +10,7 @@ Reasoning capability is not one trick. It emerges from pretraining data, long ch
 
 It is for engineers reproducing reasoning models and researchers choosing baselines. Star counts are a 2026-12-26 snapshot. Leaderboard claims are deliberately omitted; run benchmarks under your own decoding budget.
 
-**Snapshot 2026-12-26** · **29 entries** · **5 sections** · **22 GitHub repositories**
+**Snapshot 2026-12-26** · **32 entries** · **5 sections** · **25 GitHub repositories**
 
 ## Pick by constraint
 
@@ -23,6 +23,19 @@ It is for engineers reproducing reasoning models and researchers choosing baseli
 | Benchmark competition-level math | [MATH](https://github.com/hendrycks/math) |
 | Read the chain-of-thought prompting paper | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) |
 | Train models to reason in latent space | [Coconut](https://github.com/facebookresearch/coconut) |
+
+## The AI Builder series
+
+This list is one of six AI Builder collections, covering the layers of building AI systems from local runtimes to autonomous research:
+
+| Collection | Focus |
+| --- | --- |
+| [Agent Memory](https://github.com/Serennity007/awesome-agent-memory) | Memory layers, temporal graphs, benchmarks and papers |
+| [Agent Evals](https://github.com/Serennity007/awesome-agent-evals) | Agent benchmarks, evaluation frameworks and observability |
+| [Local AI](https://github.com/Serennity007/awesome-local-ai) | Inference runtimes, desktop apps, on-device deployment and local tuning |
+| [LLM Reasoning](https://github.com/Serennity007/awesome-llm-reasoning) | Open reasoning models, RLVR, inference-time compute and benchmarks |
+| [AI Scientists](https://github.com/Serennity007/awesome-ai-scientists) | Autonomous research systems, deep research and scientific agents |
+| [Synthetic Data](https://github.com/Serennity007/awesome-synthetic-data) | Generation, curation, open datasets and tabular/health simulation |
 
 ## Contents
 
@@ -44,6 +57,7 @@ Released weights or official codebases that popularized long chain-of-thought an
 | [Kimi k1.5](https://github.com/MoonshotAI/Kimi-k1.5) | Kimi k1.5 technical report and resources for long-context RL with multimodal reasoning. | 3.5k |
 | [MiniMax-M1](https://github.com/MiniMax-AI/MiniMax-M1) | Open-weight hybrid-attention reasoning model designed for long-context reasoning and RL training. | 3.2k |
 | [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) | Formal theorem-proving models and data for Lean 4, showing RL for verifiable mathematical reasoning. | 1.3k |
+| [DeepSeekMath](https://github.com/deepseek-ai/DeepSeek-Math) | Math-specialized open language models and training code; introduced GRPO for mathematical reasoning. | 3.5k |
 
 ## RLVR and post-training frameworks
 
@@ -59,6 +73,7 @@ Trainers for SFT, preference optimization, verifiable-reward RL and agentic roll
 | [LlamaFactory](https://github.com/hiyouga/LlamaFactory) | Unified fine-tuning toolkit for 100+ LLMs and VLMs, including SFT, RLHF and DPO workflows. | 76.7k |
 | [prime-rl](https://github.com/PrimeIntellect-ai/prime-rl) | Agentic RL training stack for large-scale, decentralized-friendly reinforcement learning experiments. | 2.4k |
 | [OAT](https://github.com/sail-sg/oat) | Research-friendly online alignment framework for RL, preference learning and LLM post-training experiments. | 682 |
+| [DAPO](https://github.com/BytedTsinghua-SIA/DAPO) | Open RL system and recipe for scaling LLM reasoning, addressing entropy collapse and training instability. | 2.0k |
 
 ## Inference-time compute and reasoning methods
 
@@ -83,6 +98,7 @@ Math, code and general reasoning evaluations. Always record the exact split, pro
 | [Qwen2.5-Math](https://github.com/QwenLM/Qwen2.5-Math) | Math-specialized model family with evaluation toolkit covering multiple reasoning benchmarks. | 1.1k |
 | [Simple Evals](https://github.com/openai/simple-evals) | Lightweight reference implementations for evaluating reasoning and question-answering benchmarks. | 4.7k |
 | [GPQA](https://huggingface.co/datasets/Idavidrein/gpqa) | Graduate-level Google-proof question answering dataset distributed on Hugging Face; verify access terms. | — |
+| [PRM800K](https://github.com/openai/prm800k) | 800K step-level correctness labels on MATH solutions for training process reward models; archived reference release. | 2.2k |
 
 ## Papers worth reading first
 

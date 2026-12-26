@@ -10,7 +10,7 @@
 
 面向复现推理模型的工程师和挑选基线研究者。Star 数是 2026-12-26 快照，不收录未经验证的榜单口号；请在统一解码预算下自行跑基准。
 
-**快照日期 2026-12-26** · **29 个条目** · **5 个分节** · **22 个 GitHub 仓库**
+**快照日期 2026-12-26** · **32 个条目** · **5 个分节** · **25 个 GitHub 仓库**
 
 ## 按约束选型
 
@@ -23,6 +23,19 @@
 | 评测竞赛级数学 | [MATH](https://github.com/hendrycks/math) |
 | 读思维链提示的原始论文 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) |
 | 训练连续隐空间推理 | [Coconut](https://github.com/facebookresearch/coconut) |
+
+## AI Builder 系列
+
+本清单是 AI Builder 六个合集之一，从本地运行到自主科研，覆盖构建 AI 系统的主要层：
+
+| 合集 | 关注点 |
+| --- | --- |
+| [Agent 记忆](https://github.com/Serennity007/awesome-agent-memory) | 记忆层、时序图谱、基准与论文 |
+| [Agent 评测](https://github.com/Serennity007/awesome-agent-evals) | Agent 基准、评测框架与可观测性工具 |
+| [本地 AI](https://github.com/Serennity007/awesome-local-ai) | 推理运行时、桌面应用、端侧部署与本地微调 |
+| [LLM 推理](https://github.com/Serennity007/awesome-llm-reasoning) | 开源推理模型、RLVR 后训练、推理时计算与基准 |
+| [AI 科学家](https://github.com/Serennity007/awesome-ai-scientists) | 自主科研系统、深度研究与科研 Agent |
+| [合成数据](https://github.com/Serennity007/awesome-synthetic-data) | 数据生成、治理、开放数据集与表格/医疗模拟 |
 
 ## 目录
 
@@ -44,6 +57,7 @@
 | [Kimi k1.5](https://github.com/MoonshotAI/Kimi-k1.5) | Kimi k1.5 技术报告与资料，覆盖长上下文 RL 和多模态推理。 | 3.5k |
 | [MiniMax-M1](https://github.com/MiniMax-AI/MiniMax-M1) | 开放权重混合注意力推理模型，面向长上下文推理与 RL 训练。 | 3.2k |
 | [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) | 面向 Lean 4 的形式化定理证明模型与数据，展示可验证数学推理的 RL 训练。 | 1.3k |
+| [DeepSeekMath](https://github.com/deepseek-ai/DeepSeek-Math) | 数学专用开源语言模型与训练代码，提出用于数学推理的 GRPO。 | 3.5k |
 
 ## 可验证奖励强化学习与后训练框架
 
@@ -59,6 +73,7 @@
 | [LlamaFactory](https://github.com/hiyouga/LlamaFactory) | 覆盖 100+ LLM 与 VLM 的统一微调工具，含 SFT、RLHF 与 DPO 工作流。 | 76.7k |
 | [prime-rl](https://github.com/PrimeIntellect-ai/prime-rl) | 面向大规模、去中心化友好实验的 Agentic RL 训练栈。 | 2.4k |
 | [OAT](https://github.com/sail-sg/oat) | 研究友好的在线对齐框架，用于 RL、偏好学习与 LLM 后训练实验。 | 682 |
+| [DAPO](https://github.com/BytedTsinghua-SIA/DAPO) | 面向 LLM 推理解扩展的开放 RL 系统与配方，针对熵坍缩和训练不稳定问题。 | 2.0k |
 
 ## 推理时计算与推理方法
 
@@ -83,6 +98,7 @@
 | [Qwen2.5-Math](https://github.com/QwenLM/Qwen2.5-Math) | 数学专用模型系列及评测工具包，覆盖多个推理基准。 | 1.1k |
 | [Simple Evals](https://github.com/openai/simple-evals) | 轻量的推理与问答基准评测参考实现。 | 4.7k |
 | [GPQA](https://huggingface.co/datasets/Idavidrein/gpqa) | 研究生水平、抗搜索问答数据集，发布于 Hugging Face；使用前核对访问条款。 | — |
+| [PRM800K](https://github.com/openai/prm800k) | 对 MATH 解题步骤的 80 万条步骤级正确性标注，用于训练过程奖励模型；已归档的参考发布。 | 2.2k |
 
 ## 优先阅读的论文
 
